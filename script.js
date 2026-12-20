@@ -160,10 +160,22 @@ function renderQuarter(i) {
     memTitle.classList.toggle('en-font', isPureEn(q.title));
     memCap.classList.toggle('en-font', isPureEn(q.cap));
     qDots.forEach((d, di) => d.classList.toggle('act', di === qIdx));
-    if (pol) pol.style.transform = `rotate(${swapLayout ? 3 : -3}deg)`;
+    if (pol) {
+      pol.classList.remove('q-enter-0', 'q-enter-1', 'q-enter-2', 'q-enter-3');
+      void pol.offsetWidth;
+      pol.style.transform = `rotate(${swapLayout ? 2.5 : -2.5}deg)`;
+      if (!prefersReduced) pol.classList.add(`q-enter-${qIdx % 4}`);
+    }
+    memTitle.classList.remove('q-text-in');
+    memMsg.classList.remove('q-text-in');
+    void memTitle.offsetWidth;
+    if (!prefersReduced) {
+      memTitle.classList.add('q-text-in');
+      memMsg.classList.add('q-text-in');
+    }
     p4PhotoSlot.classList.remove('p4-slot-fade');
     p4TextSlot.classList.remove('p4-slot-fade');
-  }, prefersReduced ? 0 : 120);
+  }, prefersReduced ? 0 : 100);
 
   requestAnimationFrame(() => {
     if (!prefersReduced) {
