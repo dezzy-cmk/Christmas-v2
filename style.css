@@ -717,3 +717,19 @@ html, body {
     animation: none !important;
   }
 }
+
+
+/* ====== Ẩn toàn bộ thanh trượt (scrollbar) trên mọi trình duyệt ====== */
+html, body, .slide, .p3-card, .p4-grid {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* Edge/IE cũ */
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.slide::-webkit-scrollbar,
+.p3-card::-webkit-scrollbar,
+.p4-grid::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari, Edge */
+  width: 0;
+  height: 0;
+}
